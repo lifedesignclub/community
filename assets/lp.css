@@ -144,3 +144,6 @@ html:has(.lpc){scroll-behavior:smooth}
 .soon{font-size:11px;font-weight:600;letter-spacing:.02em;color:#56636B;background:#FFFFFF;border-radius:999px;padding:3px 10px;white-space:nowrap}
 @container (max-width:760px){.soon{font-size:10px;padding:2px 8px}}
 .bd{width:30px;height:30px;border-radius:50%;background:#E6EFEC;color:#2F524E;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-weight:600;font-size:12px}
+
+.gal{display:flex;flex-direction:column;gap:14px;width:100%}.gal .row{display:flex;gap:14px}.gal .row>div{min-width:0;border-radius:22px;overflow:hidden}.gal img{display:block;width:100%;height:auto}
+@container (max-width:760px){.gal .row{flex-direction:column}.gal .row>div{flex:none!important}}
