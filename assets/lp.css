@@ -45,7 +45,7 @@ html:has(.lpc){scroll-behavior:smooth}
 .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 28px;margin:0 -4px}
 .rail>*{flex:0 0 min(380px,86%);scroll-snap-align:start}
 .big{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(20px,3.6cqw,46px);line-height:1.65;letter-spacing:var(--hl);color:#9AA5AA}
-.big b{font-weight:inherit;color:#1D2B33}
+.big b{font-weight:inherit;color:#1D2B33}.big .bl{display:block}
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(29,43,51,.08)}
 .nav a.nl{font-size:13px;color:#1D2B33;text-decoration:none;opacity:.8}
 .nav a.nl:hover{opacity:1}

@@ -66,11 +66,13 @@ if (isGrid && kids.length > 1 && kids.length < 13) { kids.forEach((k, i) => tag(
 else if (ch.classList.contains('head') || ch.classList.contains('big') || ((ch.tagName === 'H2' || ch.tagName === 'P') && ch.querySelector('.ph'))) { (ch.classList.contains('head') ? Array.prototype.slice.call(ch.children) : [ch]).forEach((el, i) => { if (!el.classList.contains('rv')) tag(el, (Math.min(i, 6) * 0.12).toFixed(2) + 's'); }); } else { tag(ch); }
 });
 });
+Array.prototype.slice.call(root.querySelectorAll('[data-rv-seq]')).forEach((el) => { el.classList.add('rv'); el.style.setProperty('--d', '0s'); el.style.setProperty('--t', el.getAttribute('data-t') || '.7s'); if (el.getAttribute('data-from')) el.style.setProperty('--from', el.getAttribute('data-from')); });
 Array.prototype.slice.call(root.querySelectorAll('[data-rv-lines]')).forEach((box) => { Array.prototype.slice.call(box.children).forEach((u, i) => tag(u, (Math.min(i, 8) * 0.12).toFixed(2) + 's')); });
 root.classList.add('rvon');
 });
 this.io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); const t0 = e.target; setTimeout(() => t0.classList.add('rvd'), 3200); } }); }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 setTimeout(() => els.forEach((e) => this.io.observe(e)), 200);
+setTimeout(() => { Array.prototype.slice.call(document.querySelectorAll('[data-rv-seqbox]')).forEach((box) => { const items = Array.prototype.slice.call(box.querySelectorAll('[data-rv-seq]')); const io2 = new IntersectionObserver((es) => { es.forEach((e) => { if (!e.isIntersecting) return; io2.unobserve(box); items.forEach((it, i) => setTimeout(() => { it.classList.add('in'); setTimeout(() => it.classList.add('rvd'), 3200); }, i * 700)); }); }, { threshold: 0.15, rootMargin: '0px 0px -12% 0px' }); io2.observe(box); }); }, 200);
 }
 componentWillUnmount() { clearInterval(this.timer); if (this.io) this.io.disconnect(); }
 renderVals() {
