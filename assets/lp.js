@@ -107,8 +107,11 @@ const hm = this.props.headFont || 'sans';
 const ef = this.props.enFont === 'playfair' ? ";--ef:'Playfair Display','Instrument Serif',Georgia,serif;--el:-0.015em" : (this.props.enFont === 'instrument' ? ";--ef:'Instrument Serif',Georgia,serif;--el:0" : ";--ef:'Times New Roman',Times,serif;--el:0");
 const hf = (hm === 'mincho' ? "--hf:" + fM + ";--hw:500;--hl:0.06em" : "--hf:" + fS + ";--hw:600;--hl:-0.01em") + (hm === 'sans' ? ";--xf:" + fS + ";--xw:600;--xl:-0.01em" : ";--xf:" + fM + ";--xw:500;--xl:0.06em") + ef;
 return {
-openChip: cd.open ? '2026年12月26日 先行入会受付スタート' : '入会受付中',
-cdSecStyle: cd.open ? 'padding-top:clamp(40px,5cqw,64px);padding-bottom:clamp(40px,5cqw,64px);text-align:center' : 'display:none',
+openChip: cd.open ? '2026年12月26日 先行入会受付スタート' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '先行入会受付中' : '入会受付中'),
+cdSecStyle: (cd.open || !RN) ? 'padding-top:clamp(40px,5cqw,64px);padding-bottom:clamp(40px,5cqw,64px);text-align:center' : 'display:none',
+cdHead: cd.open ? '入会受付スタートまで、\u200bあと' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '先行入会受付中' : '入会受付中'),
+cdGridStyle: cd.open ? 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:520px' : 'display:none',
+cdNoteStyle: cd.open ? 'font-size:13px;color:#BFD8D2' : 'display:none',
 stdHref: (window.LDC_LP || {})[y ? 'stdYear' : 'std'] || '#plans',
 preHref: (window.LDC_LP || {})[y ? 'preYear' : 'pre'] || '#plans',
 legalHref: (window.LDC_LP || {}).legal || '/policies/legal-notice',
