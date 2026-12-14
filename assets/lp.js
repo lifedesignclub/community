@@ -109,7 +109,7 @@ const hf = (hm === 'mincho' ? "--hf:" + fM + ";--hw:500;--hl:0.06em" : "--hf:" +
 return {
 openChip: cd.open ? '2026年12月26日 先行入会受付スタート' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '先行入会受付中' : '入会受付中'),
 cdSecStyle: (cd.open || !RN) ? 'padding-top:clamp(40px,5cqw,64px);padding-bottom:clamp(40px,5cqw,64px);text-align:center' : 'display:none',
-cdLabel: cd.open ? '12月26日（土）0:00 先行入会受付スタート' : '2027年メンバー',
+cdLabel: cd.open ? '12月26日（土）0:00 先行入会受付スタート！' : '2027年メンバー',
       cdHead: cd.open ? '入会受付スタートまで、\u200bあと' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '先行入会受付中' : '入会受付中'),
 cdGridStyle: cd.open ? 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:520px' : 'display:none',
 cdNoteStyle: cd.open ? 'font-size:13px;color:#BFD8D2' : 'display:none',
