@@ -64,7 +64,7 @@ html:has(.lpc){scroll-behavior:smooth}
 .warm{background:#FCF6EE}
 .ic{width:52px;height:52px;border-radius:16px;background:#E6EFEC;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .acc{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.28,.11,.32,1),opacity .45s ease}
-.acc.on{grid-template-rows:1fr;opacity:1}@keyframes nudge{0%,62%,100%{transform:translateY(0)}70%{transform:translateY(-7px)}78%{transform:translateY(0)}85%{transform:translateY(-3px)}92%{transform:translateY(0)}}.nudge{animation:nudge 2.6s cubic-bezier(.3,.7,.4,1) infinite;will-change:transform}.nudge+.nudge{animation-delay:.18s}.nudge.nudge-f{animation-duration:1.6s}@media (prefers-reduced-motion:reduce){.nudge{animation:none}}.ciflip .acc{transition:none !important}.ciflip>.ci{position:relative}
+.acc.on{grid-template-rows:1fr;opacity:1}@keyframes nudge{0%,62%,100%{transform:translateY(0)}70%{transform:translateY(-7px)}78%{transform:translateY(0)}85%{transform:translateY(-3px)}92%{transform:translateY(0)}}.nudge{animation:nudge 2.6s cubic-bezier(.3,.7,.4,1) infinite;will-change:transform}.nudge+.nudge{animation-delay:.18s}#founder .sm{line-height:2.15}.nudge.nudge-f{animation-duration:1.6s}@media (prefers-reduced-motion:reduce){.nudge{animation:none}}.ciflip .acc{transition:none !important}.ciflip>.ci{position:relative}
 .acc>div{overflow:hidden;min-height:0}
 .nt{border-bottom:1px solid #DDE2DF}.nts{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 4px;cursor:pointer;position:relative}.ntk{font-size:14px;font-weight:600;line-height:1.7}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
