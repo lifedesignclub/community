@@ -111,8 +111,8 @@ return {
 joinLabel: now >= new Date('2026-12-26T00:00:00+09:00').getTime() ? 'コミュニティに入る' : 'プランを見る',
 openChip: cd.open ? '2026年12月26日 先行入会受付スタート' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '先行入会受付中' : '入会受付中'),
 cdSecStyle: (cd.open || !RN) ? 'padding-top:clamp(40px,5cqw,64px);padding-bottom:clamp(40px,5cqw,64px);text-align:center' : 'display:none',
-cdLabel: cd.open ? '12月26日（土）0:00 先行入会受付スタート！' : '2027年メンバー',
-      cdHead: cd.open ? '入会受付スタートまで、\u200bあと' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '先行入会受付中' : '入会受付中'),
+cdLabel: cd.open ? '12月26日（土）0:00 先行入会受付スタート！' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '2027年メンバー 先行受付中' : '2027年メンバー 受付中'),
+      cdHead: cd.open ? '入会受付スタートまで、\u200bあと' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? 'コミュニティ、\u200bオープンしました！' : 'コミュニティ、\u200bオープン中！'),
 cdGridStyle: cd.open ? 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:520px' : 'display:none',
 cdNoteStyle: cd.open ? 'font-size:13px;color:#BFD8D2' : 'display:none',
 stdHref: (window.LDC_LP || {})[y ? 'stdYear' : 'std'] || '#plans',
@@ -159,13 +159,13 @@ stdUnit: y ? '年一括 ' : '月あたり ',
 stdDay: y ? '12ヶ月ごとに自動更新' : '半年ごとに ¥33,000・自動更新',
 stdSub: y ? '月あたり ¥5,500・12ヶ月分' : '半年ごとに自動更新',
 stdFirst: y ? '初回お支払い ¥99,000（入会金込み）' : '初回お支払い ¥66,000（入会金込み）',
-stdPill: RN ? '半年ごとに 33,000円【入会金なし】' : (y ? '年一括 66,000円【入会金33,000円】' : '半年ごとに 33,000円【入会金33,000円】'),
+stdPill: RN ? '半年ごとに 33,000円【入会金なし】' : '【入会金33,000円を含む】',
 prePrice: y ? '¥132,000' : '¥11,000',
 preUnit: y ? '年一括 ' : '月あたり ',
 preSub: y ? '月あたり ¥11,000・12ヶ月分' : '半年ごとに自動更新',
 preFirst: y ? '初回お支払い ¥165,000（入会金込み）' : '初回お支払い ¥99,000（入会金込み）',
 preDay: y ? '12ヶ月ごとに自動更新' : '半年ごとに ¥66,000・自動更新',
-prePill: RN ? '半年ごとに 66,000円【入会金なし】' : (y ? '年一括 132,000円【入会金33,000円】' : '半年ごとに 66,000円【入会金33,000円】')
+prePill: RN ? '半年ごとに 66,000円【入会金なし】' : '【入会金33,000円を含む】'
 };
 }
 }
