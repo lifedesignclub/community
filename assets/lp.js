@@ -121,7 +121,7 @@ return {
 joinLabel: now >= new Date('2026-12-26T00:00:00+09:00').getTime() ? 'コミュニティに入る' : 'プランを見る',
 openChip: cd.open ? '2026年12月26日 先行入会受付スタート' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '先行入会受付中' : '入会受付中'),
 cdSecStyle: (cd.open || !RN) ? 'padding-top:clamp(40px,5cqw,64px);padding-bottom:clamp(40px,5cqw,64px);text-align:center' : 'display:none',
-cdLabel: cd.open ? '12月26日（土）0:00 先行入会受付スタート！' : (now < NY ? '2027年メンバー 先行受付中' : '2027年メンバー'),
+cdLabel: cd.open ? '12月26日（土）0:00 先行入会受付スタート！' : (now < NY ? '＼ 2027年メンバー 先行受付中 ／' : '2027年メンバー'),
       cdHead: cd.open ? '入会受付スタートまで、\u200bあと' : (now < NY ? 'コミュニティ、\u200bオープンしました！' : '今日から、\u200b2027年を始めよう。'),
 cdSubStyle: lv.on ? 'font-size:14px;color:#BFD8D2' : 'display:none',
 cdNoteStyle2: lv.on ? 'font-size:13px;color:#BFD8D2;margin-top:-14px' : 'display:none',
