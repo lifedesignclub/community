@@ -93,6 +93,16 @@ const diff = Math.max(0, new Date(next.at).getTime() - now);
 const p = (n) => String(n).padStart(2, '0');
 cd = { open: true, closed: false, label: next.label, d: p(Math.floor(diff / 86400000)), h: p(Math.floor(diff / 3600000) % 24), m: p(Math.floor(diff / 60000) % 60), s: p(Math.floor(diff / 1000) % 60) };
 }
+const NY = new Date('2027-01-01T00:00:00+09:00').getTime();
+const liveAt = (x) => new Date('2027-' + x.date.split('/').map((v) => v.padStart(2, '0')).join('-') + 'T10:00:00+09:00').getTime();
+const nl = (!RN && !cd.open && now >= NY) ? NEXT.find((x) => (x.tag || '').indexOf('Premium限定') < 0 && liveAt(x) > now) : null;
+const lv = { on: !!nl, d: '00', h: '00', m: '00', s: '00', note: '' };
+if (nl) {
+const ld = liveAt(nl) - now, q = (n) => String(n).padStart(2, '0');
+const [lm, ldd] = nl.date.split('/');
+lv.d = q(Math.floor(ld / 86400000)); lv.h = q(Math.floor(ld / 3600000) % 24); lv.m = q(Math.floor(ld / 60000) % 60); lv.s = q(Math.floor(ld / 1000) % 60);
+lv.note = lm + '月' + ldd + '日（土）10:00〜｜' + nl.title.replace(/[\u200b\ufe0f]/g, '').replace(/[\u{1F000}-\u{1FFFF}]/gu, '');
+}
 const ctab = st.ctab || 'next';
 const clist = ctab === 'next' ? NEXT : ARCH;
 const csel = Math.min(st.csel || 0, clist.length - 1);
@@ -111,9 +121,13 @@ return {
 joinLabel: now >= new Date('2026-12-26T00:00:00+09:00').getTime() ? 'コミュニティに入る' : 'プランを見る',
 openChip: cd.open ? '2026年12月26日 先行入会受付スタート' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '先行入会受付中' : '入会受付中'),
 cdSecStyle: (cd.open || !RN) ? 'padding-top:clamp(40px,5cqw,64px);padding-bottom:clamp(40px,5cqw,64px);text-align:center' : 'display:none',
-cdLabel: cd.open ? '12月26日（土）0:00 先行入会受付スタート！' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? '2027年メンバー 先行受付中' : '2027年メンバー 受付中'),
-      cdHead: cd.open ? '入会受付スタートまで、\u200bあと' : (now < new Date('2027-01-01T00:00:00+09:00').getTime() ? 'コミュニティ、\u200bオープンしました！' : 'コミュニティ、\u200bオープン中！'),
-cdGridStyle: cd.open ? 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:520px' : 'display:none',
+cdLabel: cd.open ? '12月26日（土）0:00 先行入会受付スタート！' : (now < NY ? '2027年メンバー 先行受付中' : '2027年メンバー'),
+      cdHead: cd.open ? '入会受付スタートまで、\u200bあと' : (now < NY ? 'コミュニティ、\u200bオープンしました！' : '今日から、\u200b2027年を始めよう。'),
+cdSubStyle: lv.on ? 'font-size:14px;color:#BFD8D2' : 'display:none',
+cdNoteStyle2: lv.on ? 'font-size:13px;color:#BFD8D2;margin-top:-14px' : 'display:none',
+cdNote2: lv.note,
+cdx: lv.on ? lv : cd,
+cdGridStyle: (cd.open || lv.on) ? 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:520px' : 'display:none',
 cdNoteStyle: cd.open ? 'font-size:13px;color:#BFD8D2' : 'display:none',
 stdHref: (window.LDC_LP || {})[y ? 'stdYear' : 'std'] || '#plans',
 preHref: (window.LDC_LP || {})[y ? 'preYear' : 'pre'] || '#plans',
@@ -159,13 +173,13 @@ stdUnit: y ? '年一括 ' : '月あたり ',
 stdDay: y ? '12ヶ月ごとに自動更新' : '半年ごとに ¥33,000・自動更新',
 stdSub: y ? '月あたり ¥5,500・12ヶ月分' : '半年ごとに自動更新',
 stdFirst: y ? '初回お支払い ¥99,000（入会金込み）' : '初回お支払い ¥66,000（入会金込み）',
-stdPill: RN ? '半年ごとに 33,000円【入会金なし】' : '【入会金33,000円を含む】',
+stdPill: RN ? '半年ごとの更新【入会金なし】' : '半年ごとの更新【入会金33,000円】',
 prePrice: y ? '¥132,000' : '¥11,000',
 preUnit: y ? '年一括 ' : '月あたり ',
 preSub: y ? '月あたり ¥11,000・12ヶ月分' : '半年ごとに自動更新',
 preFirst: y ? '初回お支払い ¥165,000（入会金込み）' : '初回お支払い ¥99,000（入会金込み）',
 preDay: y ? '12ヶ月ごとに自動更新' : '半年ごとに ¥66,000・自動更新',
-prePill: RN ? '半年ごとに 66,000円【入会金なし】' : '【入会金33,000円を含む】'
+prePill: RN ? '半年ごとの更新【入会金なし】' : '半年ごとの更新【入会金33,000円】'
 };
 }
 }
